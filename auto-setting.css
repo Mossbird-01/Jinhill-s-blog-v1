@@ -1,0 +1,123 @@
+/* ====================== 7. 响应式设计 ====================== */
+@media (max-width: 900px) {
+    .header-inner {
+        min-width: auto;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .nav-links a {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    
+    .cebianlan {
+        order: 2;
+        width: 100%;
+        margin-top: 20px;
+    }
+    
+    .main {
+        order: 1;
+    }
+    
+    .jinh, .fenleilan {
+        width: 100%;
+    }
+
+    .hamburger-menu {
+        display: flex;
+    }
+    
+    .nav-links {
+        display: none;
+    }
+    
+    .hamburger-menu.active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+    
+    .hamburger-menu.active .bar:nth-child(2) {
+        opacity: 0;
+    }
+    
+    .hamburger-menu.active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+    .article-collection {
+        padding: 15px;
+    }
+    
+    .article-meta {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .diary-archive {
+        padding: 15px;
+    }
+    
+    .diary-item {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .message-pagination {
+        gap: 8px;
+    }
+    
+    .pagination-btn {
+        padding: 6px 12px;
+        min-width: 70px;
+        font-size: 0.85rem;
+    }
+}
+
+/* @media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+    
+    .hamburger-menu {
+        display: flex;
+    }
+    
+    .toubu {
+        height: 60px;
+        padding: 0 15px;
+    }
+} */
+
+/* 导航栏动画，减少运动偏好设置 */
+@media (prefers-reduced-motion: reduce) {
+    .toubu {
+        animation: none;
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+    }
+}
+/* 颜色控制器补偿 */
+/* @media (min-width: 1000px) { 
+    .color-contorl-bt {
+        position:fixed; 
+        left: 30%;
+        z-index: 1001;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 8px;
+        border-radius: 6px;
+        color: #666;
+        transition: all 0.2s ease;
+        display: flex;
+        }
+ } */

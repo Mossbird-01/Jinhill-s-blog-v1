@@ -1,0 +1,16 @@
+/* ====================== 5. 主内容区 ====================== */
+.main {
+    flex: 1;
+    background-color: white;
+    align-items: center;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* 5.1 页面切换动画 */
+.page {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: qBounceUp 0.7s cubic-bezier(0.25, 0.1, 0.25, 1.5) forwards;
+}

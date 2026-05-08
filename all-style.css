@@ -1,0 +1,45 @@
+/* 全局盒模型设置，确保元素尺寸计算一致 */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* 防止文本溢出容器导致错位 */
+div, span, p, h1, h2, h3, h4, h5, h6, a, li {
+    overflow: visible;
+    white-space: normal;
+    word-wrap: break-word;
+}
+
+/* 确保容器在缩放时保持适当约束 */
+.container, .page, .section {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+}
+
+/* 修复表格元素可能的错位 */
+table {
+    table-layout: fixed;
+    width: 100%;
+}
+
+/* 图片自适应，防止撑开容器 */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* 确保表单元素不会导致布局错乱 */
+input, textarea, select, button {
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+/* 修复可能的浮动导致的布局问题 */
+.clearfix::after {
+    content: "";
+    display: table;
+    clear: both;
+}

@@ -1,0 +1,501 @@
+<!-- 更新日期：2026.1.10 -->
+ <!-- 本次更新：颜色控制组件固定 -->
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>岫之隅</title>
+    <link href="basic-style.css" rel="stylesheet" type="text/css">
+    <link href="nav-sytle.css" rel="stylesheet" type="text/css">
+    <link href="left-side-sytle.css" rel="stylesheet" type="text/css">
+    <link href="main-body-syle.css" rel="stylesheet" type="text/css">
+    <link href="home-page-style.css" rel="stylesheet" type="text/css">
+    <link href="archive-page-style.css" rel="stylesheet" type="text/css">
+    <link href="article-collection-page-style.css" rel="stylesheet" type="text/css">
+    <link href="diary-page-style.css" rel="stylesheet" type="text/css">
+    <link href="message-page-style.css" rel="stylesheet" type="text/css">
+    <link href="about-page-style.css" rel="stylesheet" type="text/css">
+    <link href="auto-setting.css" rel="stylesheet" type="text/css">
+    <link href="special-style.css" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Raleway:wght@300;400;600&family=Orbitron:wght@400;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.loli.net/css?family=UnifrakturMaguntia" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" >
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="script.js" defer></script>
+    <script src="archive-page.js" defer></script>
+    <script src="article-date.js" defer></script>
+    <script src="color-contorl.js" defer></script>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header class="toubu">
+        <div class="header-inner">
+            <!-- 左侧Logo区域 -->
+            <div class="logo">
+                <i class="fas fa-home blue-icon"></i>
+                <span>JINH</span>
+            </div>
+            <!-- 汉堡 -->
+            <div class="qiangzhizanweige"></div>
+            <button id="theme-trigger" class="color-contorl-bt">
+                <i class="fas fa-palette icon"></i>
+            </button>
+             <div class="hamburger-menu">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+             <!-- 色彩控制组件 -->
+            <!-- 主题控制面板（示例，你得自己加在页面某个地方，比如 header 或 footer） -->
+            <div id="theme-panel" class="theme-panel" style="display: none; background: white; border-radius: 8px;">
+                <h3>自定义主题色</h3>
+                <!-- 将 id 和类名保持一致，注意是 hue-slider 不是 vertical-slider -->
+                <input type="range" id="hue-slider" class="hue-slider" min="0" max="360" value="200" />
+                <button class="reset-btn" id="reset-btn">重置默认颜色</button>
+            </div>
+            <!-- 右侧导航链接 -->
+            <nav class="nav-links">
+                <div class="qiangzhizanweige"></div>
+                <a href="#" data-page="home-page">主页</a>
+                <a href="#" data-page="archive-page">归档</a>
+                <a href="#" data-page="collection-page">合集</a>
+                <a href="#" data-page="diary-page">日记</a>
+                <a href="#" data-page="message-page">留言</a>
+                <a href="#" data-page="about-page">关于</a>
+            </nav>
+             <!-- 移动端导航菜单 -->
+            <div class="mobile-nav">
+                <a href="#" data-page="home-page">主页</a>
+                <a href="#" data-page="archive-page">归档</a>
+                <a href="#" data-page="collection-page">合集</a>
+                <a href="#" data-page="diary-page">日记</a>
+                <a href="#" data-page="message-page">留言</a>
+                <a href="#" data-page="about-page">关于</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 顶部背景图 -->
+    <div class="top-bg"> 
+        <span>JinH的秘密基地</span>
+    </div>
+ <!-- 主内容容器 -->
+    <div class="container">
+        <!-- 左侧边栏 -->
+        <div class="cebianlan">
+            <!-- 个人信息区域 -->
+            <div class="jinh">
+                <img src="头像.jpg" class="touxiang" alt="JinH的头像">
+                <div class="blue-line"></div>
+                <p class="jinh-name">JinH</p>
+                <p class="zuoyoum">
+                    卑微到泥土里
+                </p>
+                <i class="fab fa-github github-icon"></i>
+            </div>
+
+            <!-- 分类栏 -->
+            <div class="fenleilan">
+                <h3 class="fenlei-title">分类</h3>
+                <div class="fenlei-item">小说</div>
+                <div class="fenlei-item">日记</div>
+                <div class="fenlei-item">时评</div>
+            </div>
+        </div>
+        <div class="main">
+        <!-- 修改主内容区，将原有内容包裹在page容器中 -->
+         <!-- 主页 -->
+        <div id="home-page" class="page">
+            <!-- 个人信息展示区域 -->
+             <h1 class="welcome-word">
+                <span>😚</span>你好啊，我是<span class="welcome-word-name">JinH</span>
+             </h1>
+             <div>
+                <img src="01.jpg" class="welcome-word-p">
+             </div>
+            <hr class="habits-hr">
+            <div class="card-title">💳身份证</div>
+            <div class="id-card-content">
+            <!-- 姓名和标签部分 -->
+                <div class="name-section">
+                    <div class="avatar-icon">🚀</div>
+                    <h1 class="name">JinH</h1>
+                </div>
+                <!-- 标签行 -->
+                <div class="tags-container">
+                    <span class="tag">00后</span>
+                    <span class="tag">📖学生</span>
+                    <span class="tag">😎文科生</span>
+                    <span class="tag">⌨️码农</span>
+                    <span class="tag">✌社恐</span>
+                    <span class="tag">💥军事爱好者</span>
+                    <span class="tag">📸摄影爱好者</span>
+                    <span class="tag">Blender</span>
+                </div>
+                
+                <!-- 详细信息表格 -->
+                <table class="info-table">
+                    <tr>
+                    <th>👦性别</th>
+                    <td>男</td>
+                    </tr>
+                    <tr>
+                    <th>🎂生日</th>
+                    <td>2008年9月17日</td>
+                    </tr>
+                    <tr>
+                    <th>🐁生肖</th>
+                    <td>鼠</td>
+                    </tr>
+                    <tr>
+                    <th>♍星座</th>
+                    <td>处女座</td>
+                    </tr>
+                    <tr>
+                    <th>🏡居住地</th>
+                    <td>江苏 南通
+                    </td>
+                    </tr>
+                </table>
+            </div>
+            <div>
+                <img src="背景图1.jpg" class="jieshaotupian1">
+            </div>
+           
+            <div class="habits">
+                <hr class="habits-hr">
+                <div class="habits-container">
+                    <!-- 书 -->
+                    <div class="t-b-book">
+                        <h2 class="habits-tilte">✨✨Nourishment For Soul✨✨</span></h2>
+                        <p class="habits-introduce">论书，除言情外我基本都看，更多的则是历史类和科幻类，尤其是后者。但作为科幻读者，迫于<span class="text-blue-500">四大皆空</span>，读过的科幻小说也并不很多，不少只是慕名，但未涉猎，实属遗憾。</p>
+                        <p class="habits-introduce">而在已读过的小说中，《三体》确实让我读一次woc一次</p>
+                        <!-- 缩略图网格（8张图） -->
+                        <div class="book-image-grid">
+                        <!-- 每张图用 data-* 存储大图URL和解说词 -->
+                            <div class="thumb-box" data-fullimg="唐号.jpg" data-desc="“要多想，北海，我只能告诉你那以前要多想。”">
+                            <img src="唐号.jpg" loading="lazy" class="thumb-img" alt="唐号">
+                            </div>
+                            <div class="thumb-box" data-fullimg="红岸.webp" data-desc="​​“不要回答！不要回答！不要回答！”">
+                            <img src="红岸.webp" loading="lazy" class="thumb-img" alt="生存尺度">
+                            </div>
+                            <!-- 剩余6张图（简写） -->
+                            <div class="thumb-box" data-fullimg="虫子.jpg" data-desc="虫子从来就没有被真正战胜过。">
+                            <img src="虫子.jpg" loading="lazy" class="thumb-img" alt="虫子">
+                            </div>
+                            <div class="thumb-box" data-fullimg="叶文洁.webp" data-desc="“这是人类的落日”">
+                            <img src="叶文洁.webp" loading="lazy" class="thumb-img" alt="红岸">
+                            </div>
+                            <div class="thumb-box" data-fullimg="云天明.webp" data-desc="“来了，爱了，给了她一颗星星，走了。”">
+                            <img src="云天明.webp" loading="lazy" class="thumb-img" alt="云天明">
+                            </div>
+                            <div class="thumb-box" data-fullimg="庄颜.webp" data-desc="“我不知道你在这儿，知道的话我会常来看你的。”">
+                            <img src="庄颜.webp" loading="lazy" class="thumb-img" alt="庄颜">
+                            </div>
+                            <div class="thumb-box" data-fullimg="自然选择.webp" data-desc="“没关系的，都一样”">
+                            <img src="自然选择.webp" loading="lazy" class="thumb-img" alt="章北海">
+                            </div>
+                            <div class="thumb-box" data-fullimg="墓碑.webp" data-desc="“把字刻在石头上”">
+                            <img src="墓碑.webp" loading="lazy" class="thumb-img" alt="墓碑">
+                            </div>
+                            <!-- 大图预览容器（共用1个） -->
+                            <div class="detail-p">
+                                <img class="three-b-p" src="" alt="大图预览">
+                                <section class="explain"></section>
+                                <button class="close-btn">×</button>
+                            </div>
+                        </div>
+                        <div class="habits-book-p-announce">图片部分来自插画师MORNCOLOUR，侵权请联系</div>
+                    </div>
+                    <hr class="habits-hr">
+                    <!-- 音乐 -->
+                    <div class="love-music">
+                        <h2 class="love-music-title">✨✨MUSIC✨✨</h2>
+                        <div class="love-music-container">
+                            <section class="love-music-bag">
+                                <div class="music-bag-inside-title"></div>
+                            </section>
+                            <section class="love-music-bag">
+                                <div class="music-bag-inside-title"></div>
+                            </section>
+                            <section class="love-music-bag">
+                                <div class="music-bag-inside-title"></div>
+                            </section>
+                        </div>
+                    </div>
+                    <hr class="habits-hr">
+                    <!-- 电影 -->
+                    <div class="love-moive">
+                        <h2 class="love-moive-title">🎉🎉MOIVES🎉🎉</h2>
+                        <div class="love-moive-container">
+                            <section class="love-moive-bag">
+                                <h2 class="love-moive-bag-inside-title"></h2>
+                            </section>
+                            <section class="love-moive-bag">
+                                <h2 class="love-moive-bag-inside-title"></h2>
+                            </section>
+                            <section class="love-moive-bag">
+                                <h2 class="love-moive-bag-inside-title"></h2>
+                            </section>
+                        </div>
+                    </div>
+                    <hr class="habits-hr">
+                    <!-- 运动 -->
+                    <div class="love-sport">
+                        <h2 class="love-sport-title">🌈🌈Sports🌈🌈</h2>
+                        <div class="love-spotr-container">
+                            <p class="habits-introduce">实际上对于运动我并不怎么在意，尝试过的“体育项目”不算少数，曾经还花钱去学游泳<span  style="font-size:9px;">（但目前貌似可能大概也许已经忘得差不多了）</span>。而像其他的体育运动，比如篮球🏀足球⚽排球🏐等等也曾经尝试过。足球是小学的时候的，现在加上甲沟炎<span style="font-size: 10px"> （bushi）</span>基本不碰，篮球是初中苦于体测才打打，目前也只会打板还不一定中😅😅。还拿得出手也是最喜欢的那还得是羽毛球🏸🏸，虽然从未买过什么高级拍，也不懂什么进攻拍、防守拍，从小学开始一直打到现在，用的都是“商店拍”,实际上除了手感和重量上的差别外并没有其他。至于乒乓球🏓🏓还是上了高中后才会的，这得多亏我的同桌，让我打乒乓球还能有来有回，但对于扣球我也是无能为力，毕竟只打了一个月不到</p>
+                        </div>
+                    </div>
+                    <hr class="habits-hr">
+                    <!-- 摄影 -->
+                    <div class="love-shooting">
+                        <h2 class="love-shooting-title">📸📸Photography📸📸</h2>
+                        <div class="love-shooting-container">
+                            <section class="love-shooting-bag">
+                                <h2 class="love-shooting-bag-inside-title"></h2>
+                            </section>
+                            <section class="love-shooting-bag">
+                                <h2 class="love-shooting-bag-inside-title"></h2>
+                            </section>
+                            <section class="love-shooting-bag">
+                                <h2 class="love-shooting-bag-inside-title"></h2>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- 归档 -->
+        <div id="archive-page" class="page" style="display:none;">
+                <!-- 筛选区域 -->
+                <div class="filter-container">
+                    <div class="filter-group">
+                    <label for="month-filter" class="filter-label">月份筛选 (如: 6 或 06)</label>
+                    <input type="text" id="month-filter" class="filter-input" placeholder="输入月份">
+                    </div>
+                    <div class="filter-group">
+                    <label for="tag-filter" class="filter-label">标签筛选 (如: 时评)</label>
+                    <input type="text" id="tag-filter" class="filter-input" placeholder="输入标签">
+                    </div>
+                </div>
+                
+                <!-- 归档容器 -->
+                <div class="timeline-container">
+                    <div id="archive-content"></div>
+                </div>
+            </div>
+    <!-- 合集 -->
+        <div id="collection-page" class="page" style="display: none;">
+    <!-- 文章合集容器 -->
+            <section class="article-collection">
+                <h2 class="collection-title">📦 文章合集</h2>
+                
+                <!-- 单篇文章卡片 -->
+                <article class="article-card">
+                    <h3 class="article-title"><a href="#">文章标题</a></h3>
+                    <div class="article-meta">
+                        <span class="publish-date"><i class="fas fa-calendar-alt"></i> 发布日期</span>
+                        <span class="category"><i class="fas fa-tag"></i> 分类</span>
+                    </div>
+                    <p class="article-excerpt">这里是文章的摘要内容...</p>
+                    <a href="#" class="read-more">阅读全文 →</a>
+                </article>
+
+                <!-- 更多文章... -->
+                <article class="article-card">
+                    <h3 class="article-title"><a href="#">另一篇文章标题</a></h3>
+                    <div class="article-meta">
+                        <span class="publish-date"><i class="fas fa-calendar-alt"></i> 发布日期</span>
+                        <span class="category"><i class="fas fa-tag"></i> 分类</span>
+                    </div>
+                    <p class="article-excerpt">另一篇文章的摘要...</p>
+                    <a href="#" class="read-more">阅读全文 →</a>
+                </article>
+            </section>
+        </div>
+        <!-- 日记 -->
+        <div id="diary-page" class="page" style="display: none;">
+            <section class="diary-archive">
+                <!-- 筛选栏（空容器，由JS动态生成） -->
+                <div class="diary-filters">
+                    <button class="filter-btn active" data-filter="all">全部</button>
+                    <!-- 其他年份按钮由JavaScript自动添加 -->
+                </div>
+
+                <!-- 日记列表 -->
+                <div class="diary-list">
+                    <!-- 2025年日记示例 -->
+                    <article class="diary-item" data-year="2025">
+                        <header class="diary-item-header">
+                            <h3 class="diary-item-title"><a href="#">2025年的第一篇日记</a></h3>
+                            <div class="diary-item-meta">
+                                <time class="diary-item-date">2025-01-01</time>
+                                <span class="diary-item-tag">新年</span>
+                            </div>
+                        </header>
+                        <div class="diary-item-excerpt">迎接2025年的曙光...</div>
+                    </article>
+
+                    <!-- 2026年日记示例 -->
+                    <article class="diary-item" data-year="2025">
+                        <header class="diary-item-header">
+                            <h3 class="diary-item-title"><a href="#">2025年的第一篇日记</a></h3>
+                            <div class="diary-item-meta">
+                                <time class="diary-item-date">2025-01-01</time>
+                                <span class="diary-item-tag">新年</span>
+                            </div>
+                        </header>
+                        <div class="diary-item-excerpt">迎接2025年的曙光...</div>
+                    </article>
+                    <article class="diary-item" data-year="2024">
+                        <header class="diary-item-header">
+                            <h3 class="diary-item-title"><a href="#">2024年的第一篇日记</a></h3>
+                            <div class="diary-item-meta">
+                                <time class="diary-item-date">2025-01-01</time>
+                                <span class="diary-item-tag">新年</span>
+                            </div>
+                        </header>
+                        <div class="diary-item-excerpt">迎接2025年的曙光...</div>
+                    </article>
+                    <article class="diary-item" data-year="2023">
+                        <header class="diary-item-header">
+                            <h3 class="diary-item-title"><a href="#">2023年的第一篇日记</a></h3>
+                            <div class="diary-item-meta">
+                                <time class="diary-item-date">2025-01-01</time>
+                                <span class="diary-item-tag">新年</span>
+                            </div>
+                        </header>
+                        <div class="diary-item-excerpt">迎接2025年的曙光...</div>
+                    </article>
+                </div>
+            </section>
+        </div>
+        <div id="message-page" class="page" style="display: none;">
+            <section class="message-board">
+                <!-- 留言板标题 -->
+                <header class="message-header">
+                    <h1 class="message-title">💬 留言板</h1>
+                    <p class="message-subtitle">留下你的想法和足迹</p>
+                </header>
+
+                <!-- 留言表单 -->
+                <form class="message-form" id="messageForm">
+                    <div class="form-group">
+                        <input type="text" id="userName" placeholder="你的名字" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="userEmail" placeholder="你的邮箱（可选）">
+                    </div>
+                    <div class="form-group">
+                        <textarea id="messageContent" placeholder="写下你想说的话..." required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">发布留言</button>
+                </form>
+
+                <!-- 留言列表容器 -->
+                <div class="message-list" id="messageList">
+                    <!-- 留言项将通过JavaScript动态加载 -->
+                </div>
+
+                <!-- 分页控制 -->
+                <div class="message-pagination">
+                    <button class="pagination-btn" id="prevPage">上一页</button>
+                    <span class="page-info" id="pageInfo">1/1</span>
+                    <button class="pagination-btn" id="nextPage">下一页</button>
+                </div>
+            </section>
+        </div>
+        <div id="about-page" class="page" style="display: none;">
+            <section class="about-container">
+                <!-- 顶部标题区 -->
+                <header class="about-header">
+                    <div class="header-decoration">
+                        <span class="deco-circle"></span>
+                        <span class="deco-line"></span>
+                        <span class="deco-circle"></span>
+                    </div>
+                    <h1 class="about-title">关于本站</h1>
+                    <div class="header-decoration">
+                        <span class="deco-circle"></span>
+                        <span class="deco-line"></span>
+                        <span class="deco-circle"></span>
+                    </div>
+                </header>
+
+                <!-- 主要内容区 -->
+                <main class="about-content">
+                    <!-- 左侧个人介绍卡片 -->
+                    <article class="profile-card">
+                        <div class="card-header">
+                            <div class="avatar-wrapper">
+                                
+                                <div class="avatar-border"></div>
+                            </div>
+                            <h2 class="profile-name"></h2>
+                            <p class="profile-title"></p>
+                        </div>
+                        <div class="card-body">
+                            <div class="info-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span class="info-text"></span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-envelope"></i>
+                                <span class="info-text"></span>
+                            </div>
+                            <div class="info-item">
+                                <i class="fas fa-link"></i>
+                                <span class="info-text"></span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </article>
+
+                    <!-- 右侧内容区 -->
+                    <div class="content-details">
+                        <!-- 标签云 -->
+                        <section class="tag-cloud">
+                            <h3 class="section-title">兴趣标签</h3>
+                            <div class="tags-container">
+                                <span class="tag-item"></span>
+                            </div>
+                        </section>
+
+                        <!-- 时间轴 -->
+                        <section class="timeline">
+                            <h3 class="section-title">发展历程</h3>
+                            <div class="timeline-container">
+                                <div class="timeline-item">
+                                    <div class="timeline-point"></div>
+                                    <div class="timeline-content">
+                                        <time class="timeline-date"></time>
+                                        <p class="timeline-text"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </main>
+
+                <!-- 页脚 -->
+                <footer class="about-footer">
+                    <div class="footer-qr">
+                        <div class="qr-code"></div>
+                        <p class="qr-desc"></p>
+                    </div>
+                    <div class="copyright">
+                        <p></p>
+                    </div>
+                </footer>
+            </section>
+        </div>
+        </div>
+    </div>
+</body>
+</html>

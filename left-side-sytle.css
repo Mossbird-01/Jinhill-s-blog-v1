@@ -1,0 +1,105 @@
+/* ====================== 4. 侧边栏样式 ====================== */
+.cebianlan {
+    width: 30vh;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* 4.1 个人信息区域 */
+.jinh {
+    width: 30vh;
+    background-color: white;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 25px 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.touxiang {
+    width: 25vh;
+    height: 25vh;
+    border-radius: 10px;
+    object-fit: cover;
+    margin-bottom: 20px;
+    border: 4px solid #f0f4f8;
+    transition: all 0.3s ease;
+}
+.touxiang:hover {
+    transform: scale(1.05); /* 轻微放大 */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15); /* 添加阴影 */
+    border-color: #69c6ff; /* 边框变色 */
+}
+
+.blue-line {
+    width: 12vh;
+    height: 4px;
+    background: linear-gradient(90deg, #4a6fa5, #8d72e1);
+    border-radius: 3px;
+    margin-bottom: 5px;
+}
+
+.jinh-name {
+    color: #4a6fa5;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+.github-icon {
+    font-size: 1.8rem;
+    color: #666;
+    transition: color 0.3s ease;
+}
+
+.github-icon:hover {
+    color: #8d72e1;
+    transform: translateY(-3px);
+}
+
+/* 4.2 分类栏 */
+.fenleilan {
+    background-color: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.fenlei-title {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 25px;
+    color: #4a6fa5;
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.fenlei-title::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 5px;
+    height: 70%;
+    width: 4px;
+    background: linear-gradient(to bottom, #4a6fa5, #8d72e1);
+    border-radius: 4px;
+}
+
+.fenlei-item {
+    width: 80%;
+    padding: 10px 0;
+    text-align: left;
+    color: #666;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.fenlei-item:last-child {
+    border-bottom: none;
+}
+
+.fenlei-item:hover {
+    color: #8d72e1;
+    transform: translateX(5px);
+}

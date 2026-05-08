@@ -1,0 +1,174 @@
+
+/* 更新时间：2026.1.6 更新内容：主题色控件定位修复 */
+/* ====================== 8. 特殊元素样式 ====================== */
+/* 8.1 Logo区域 */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 1.4rem;
+    color: #4a6fa5;
+    white-space: nowrap;
+}
+
+.blue-icon {
+    color: #4a6fa5;
+    font-size: 1.5rem;
+}
+
+/* 8.2 特殊文本 */
+.zuoyoum{
+    font-size: 1rem;
+    font-family:'Orbitron', sans-serif;
+}
+/* 导航栏里面强制占位格 */
+.qiangzhizanweige{
+    width: 20px;
+    height: auto;
+}
+
+
+  /* ===== 主题控制组件 ===== */
+/* 调色板触发按钮 —— 修复定位，让它自然显示在导航栏内（主页左边） */
+.color-contorl-bt {
+  /* position:fixed; 或直接去掉，因为已经在 .header-inner flex 布局中 */
+  left: 80%;
+  z-index: 1001;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 6px;
+  color: #666;
+  transition: all 0.2s ease;
+  display: flex;
+  /* align-items: center;
+  justify-content: center; */
+}
+@media (min-width: 768px) {
+  .color-contorl-bt {
+    position: relative;      /* 或者直接去掉 position，因为已经在 header-inner flex 布局中 */
+    left: 23%;             /* 大屏：放在导航栏中间偏右位置 */
+    top: auto;               /* 取消固定定位的 top */
+    transform: none;         /* 取消垂直居中 */
+    /* 你可以根据实际布局微调 left 值，比如 40%、50%、45% 等 */
+  }
+}
+.color-contorl-bt:hover {
+  background-color: rgba(141, 114, 225, 0.1);
+  color: #8d72e1;
+}
+/* 主题控制面板 —— 修复定位，推荐显示在按钮下方合适位置 */
+.theme-panel {
+  position: absolute;
+  top: 100%;         /* 显示在触发按钮的正下方 */
+  left: 70%;         /* 水平居中（可调整） */
+  transform: translateX(-50%); /* 让面板水平居中对齐 */
+  display: none;     /* 默认隐藏 */
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  padding: 16px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  z-index: 1002;     /* 确保显示在最上层，不被页面其他元素遮挡 */
+  min-width: 280px;  /* 避免面板过窄 */
+  margin-top: 8px;   /* 和按钮留一点间距 */
+}
+
+  .theme-panel h3 {
+    margin: 0 0 12px 0;
+    font-size: 16px;
+    color: #333;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .theme-panel p {
+    font-size: 13px;
+    color: #666;
+    font-style: italic;
+    text-align: center;
+  }
+
+  /* ===== 修复：让 .hue-slider（也就是你的色相滑块）显示彩色轨道 ===== */
+.hue-slider {
+  -webkit-appearance: none;   /* 去掉浏览器默认样式 */
+  width: 100%;                /* 让滑块宽度撑满容器（比如 theme-panel 内） */
+  height: 12px;               /* 滑块轨道粗细 */
+  background: linear-gradient(to right,
+    hsl(0, 100%, 50%),      /* 红 */
+    hsl(60, 100%, 50%),     /* 黄 */
+    hsl(120, 100%, 50%),    /* 绿 */
+    hsl(180, 100%, 50%),    /* 青 */
+    hsl(240, 100%, 50%),    /* 蓝 */
+    hsl(300, 100%, 50%),    /* 紫 */
+    hsl(360, 100%, 50%)     /* 红（回到起点，形成闭环） */
+  );                          /* 0 ~ 360° 色相渐变，适合做色相选择器 */
+  border-radius: 6px;         /* 轨道圆角 */
+  outline: none;              /* 去掉聚焦轮廓 */
+  cursor: pointer;            /* 鼠标手型 */
+}
+
+/* ✅ WebKit 浏览器（Chrome / Safari）滑块按钮样式 */
+.hue-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;         /* 圆形按钮 */
+  background: white;          /* 按钮背景 */
+  border: 3px solid #333;     /* 边框颜色 */
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3); /* 阴影立体感 */
+  transition: transform 0.1s ease;
+}
+
+.hue-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);      /* 悬停时稍微放大 */
+}
+
+/* ✅ Firefox 浏览器兼容 */
+.hue-slider::-moz-range-track {
+  height: 12px;
+  border-radius: 6px;
+  border: none;               /* 去掉默认边框 */
+  background: linear-gradient(to right,
+    hsl(0, 100%, 50%),
+    hsl(60, 100%, 50%),
+    hsl(120, 100%, 50%),
+    hsl(180, 100%, 50%),
+    hsl(240, 100%, 50%),
+    hsl(300, 100%, 50%),
+    hsl(360, 100%, 50%)
+  );
+}
+
+.hue-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: white;
+  border: 3px solid #333;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+  /* ===== 重置按钮样式（保持原有） ===== */
+  .reset-btn {
+    width: 100%;
+    padding: 8px;
+    background: #f9f9f9;
+    border: 1px solid #dadce0;
+    border-radius: 6px;
+    color: #3c4043;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    margin-top: 12px;
+  }
+
+  .reset-btn:hover {
+    background: #f1f1f1;
+    border-color: #ccc;
+  }
+  
